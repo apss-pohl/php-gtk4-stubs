@@ -19,10 +19,12 @@ This product includes PHP software, freely available from <http://www.php.net/so
 
 The class bindings are generated from the GObject-Introspection data those libraries install
 (`/usr/share/gir-1.0/*.gir`). The generator copies each member's documentation along with its signature, so
-the docblocks in `stubs/gtk4.php` and `src/<Ns>/<Ns>.stub.php`, the comment blocks in `src/<Ns>/*.cpp` and
-the summary line of a generated page in `examples/` are **the libraries' own sentences** — reflowed, with
-the markup rewritten to PHP's vocabulary (`@width` → `$width`, `%TRUE` → `true`, `#GtkWidget` →
-`` `GtkWidget` ``).
+the docblocks of the generated classes in `stubs/gtk4.php` and `src/<Ns>/<Ns>.stub.php`, the comment blocks
+in `src/<Ns>/*.cpp` and the summary line of a generated page in `examples/` are **the libraries' own
+sentences** — reflowed, with the markup rewritten to PHP's vocabulary (`@width` → `$width`, `%TRUE` →
+`true`, `#GtkWidget` → `` `GtkWidget` ``). What this project wrote itself is MIT: the docblocks of the
+hand-written classes (`src/gtk4.stub.php`) and what it adds to generated ones (from `gen/gir/config.php`
+and `gen/overrides/`, the `Security:` warnings among them). The header of `stubs/gtk4.php` says the same.
 
 Those sentences live in the libraries' source files and carry those files' licence. They belong to their
 authors and are *not* covered by this repository's MIT licence:
@@ -61,6 +63,6 @@ JavaScriptCore and libsoup.
 ## Not redistributed
 
 Downloaded or installed by the build and never part of a distribution: php-src's `run-tests.php` (PHP
-License 3.01, written by `phpize`), nikic/PHP-Parser (BSD-3-Clause, fetched by `gen/gen_stub.php` for the
-stub step), the Composer dev dependencies in `vendor/` (MIT and BSD-3-Clause) and `markdownlint-cli2`
+License 3.01, written by `phpize`), nikic/PHP-Parser (BSD-3-Clause, installed by Composer from `composer.lock`
+for the stub step), the Composer dev dependencies in `vendor/` (MIT and BSD-3-Clause) and `markdownlint-cli2`
 (MIT). The GIR files the generator reads are part of the libraries above and are read, never copied.
